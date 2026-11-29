@@ -34,7 +34,7 @@ def deal_card(deck):
 def card_value(card):
     """
     Determines the value of a card so that every card has its face value except for J,Q,K which are worth 10.
-    The funciton also makes the ace value 11. We'll later adjust it so that it is worth 1 when ,
+    The function values an ace at 11; calculate_total later counts it as 1 when 11 would bust the hand.
     :param card: a list representing the deck of cards from which the first is removed
     :return: the removed card represented as a dictionary containing a value and suit
     """
@@ -89,7 +89,7 @@ def main():
     """
     function starts by asking player how much they're willing to wager
     then asks what portion of wager they want to play for round
-    deck is then shuffled and both dealer and player receive a card each
+    deck is then shuffled and both dealer and player receive two cards
     both players cards are shown
     then player, without seeing dealers second card, can either hit or stay
     player can keep hitting until total value of their cards exceed 21
@@ -97,7 +97,7 @@ def main():
     dealer draws their second card; only while total card value for them is below 17
     after player either goes bust or wins, dealers hand is revealed therefore announcing the winner of the round
     """
-    print("Welcome to Blackjack! I am SkibidiAhmed, your dealer for today.")  # Fixed the missing closing quote
+    print("Welcome to Blackjack! I am your dealer for today.")
 
     while True:
         buy_in = input("How much would you like to buy in for? ").strip()
@@ -128,14 +128,14 @@ def main():
         deck = create_deck()
         shuffle_deck(deck)
 
-        player_hand = [deal_card(deck)]
-        dealer_hand = [deal_card(deck)]
+        player_hand = [deal_card(deck), deal_card(deck)]
+        dealer_hand = [deal_card(deck), deal_card(deck)]
 
-        print("\nDealer's hand:", display_hand(dealer_hand),
-              "and a hidden card (Total: {})".format(calculate_total(dealer_hand)))
+        print("\nDealer's hand:", display_hand(dealer_hand[:1]),
+              "and a hidden card (Total: {})".format(calculate_total(dealer_hand[:1])))
         print("Your hand:", display_hand(player_hand), f"(Total: {calculate_total(player_hand)})")
 
-        while True:
+        while calculate_total(player_hand) < 21:
             move = input("Do you want to hit or stay? ").strip().lower()
             if move not in ["hit", "stay"]:
                 print("Please choose either 'hit' or 'stay'. Don't waste my time!")
@@ -169,7 +169,7 @@ def main():
 
         print("\nDealer's turn...")
         dealer_total = calculate_total(dealer_hand)
-        print("Dealer's starting hand:", display_hand(dealer_hand), f"(Total: {dealer_total})")
+        print("Dealer reveals:", display_hand(dealer_hand), f"(Total: {dealer_total})")
 
         while dealer_total < 17:
             card = deal_card(deck)
@@ -203,4 +203,5 @@ def main():
           "euros. \nIt was a pleasure dealing for you today! \nHave a great day and come back soon!")
 
 
-main()
+if __name__ == "__main__":
+    main()
